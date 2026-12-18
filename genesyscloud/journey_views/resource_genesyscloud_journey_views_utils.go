@@ -6,7 +6,7 @@ import (
 	"github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/util/resourcedata"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
-	"github.com/mypurecloud/platform-client-sdk-go/v200/platformclientv2"
+	"github.com/mypurecloud/platform-client-sdk-go/v205/platformclientv2"
 )
 
 func buildElements(d *schema.ResourceData) (*[]platformclientv2.Journeyviewelement, error) {
@@ -139,11 +139,11 @@ func buildJourneyviewelementfilterpredicate(predicateMap map[string]interface{})
 		predicate.Values = &values
 	}
 	predicate.Operator = getStringPointerFromInterface(predicateMap["operator"])
+	predicate.ArrayOperator = getStringPointerFromInterface(predicateMap["array_operator"])
 	predicate.NoValue = getBoolPointerFromInterface(predicateMap["no_value"])
 	return predicate
 }
 
-// Nicolas
 func buildJourneyviewelementfilternumberpredicate(numberPredicateMap map[string]interface{}) platformclientv2.Journeyviewelementfilternumberpredicate {
 	var numberPredicate platformclientv2.Journeyviewelementfilternumberpredicate
 	numberPredicate.Dimension = getStringPointerFromInterface(numberPredicateMap["dimension"])
@@ -156,7 +156,6 @@ func buildJourneyviewelementfilternumberpredicate(numberPredicateMap map[string]
 	return numberPredicate
 }
 
-// Nicolas
 func buildJourneyviewelementfilterrange(rangeSlice []interface{}) *platformclientv2.Journeyviewelementfilterrange {
 	var varRange platformclientv2.Journeyviewelementfilterrange
 
@@ -474,6 +473,7 @@ func flattenPredicates(predicates *[]platformclientv2.Journeyviewelementfilterpr
 		resourcedata.SetMapValueIfNotNil(predicatesMap, "dimension", predicate.Dimension)
 		resourcedata.SetMapValueIfNotNil(predicatesMap, "values", predicate.Values)
 		resourcedata.SetMapValueIfNotNil(predicatesMap, "operator", predicate.Operator)
+		resourcedata.SetMapValueIfNotNil(predicatesMap, "array_operator", predicate.ArrayOperator)
 		resourcedata.SetMapValueIfNotNil(predicatesMap, "no_value", predicate.NoValue)
 		predicatesList = append(predicatesList, predicatesMap)
 	}

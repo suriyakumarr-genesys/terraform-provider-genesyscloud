@@ -66,6 +66,7 @@ import (
 	idpOkta "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_okta"
 	idpOneLogin "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_onelogin"
 	idpPing "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_ping"
+	idpPurecloud "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_purecloud"
 	idpSalesforce "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_salesforce"
 	"github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/integration"
 	integrationAction "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/integration_action"
@@ -137,6 +138,7 @@ import (
 	routingUtilization "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_utilization"
 	routingUtilizationLabel "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_utilization_label"
 	routingWrapupcode "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_wrapupcode"
+	screenMonitoringSettings "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/screen_monitoring_settings"
 	"github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/scripts"
 	sttCategory "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/speechandtextanalytics_category"
 	dictionaryFeedback "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/speechandtextanalytics_dictionaryfeedback"
@@ -335,6 +337,7 @@ func registerResources() {
 	idpOneLogin.SetRegistrar(regInstance)                                  //Registering idp onelogin
 	idpGeneric.SetRegistrar(regInstance)                                   //Registering idp generic
 	idpPing.SetRegistrar(regInstance)                                      //Registering idp ping
+	idpPurecloud.SetRegistrar(regInstance)                                 //Registering idp purecloud
 	idpGsuite.SetRegistrar(regInstance)                                    //Registering idp gsuite
 	integration.SetRegistrar(regInstance)                                  //Registering integrations
 	integrationCustomAuth.SetRegistrar(regInstance)                        //Registering integrations custom auth actions
@@ -353,6 +356,7 @@ func registerResources() {
 	recMediaRetPolicy.SetRegistrar(regInstance)                            //Registering recording media retention policies
 	recordingSettings.SetRegistrar(regInstance)                            //Registering recording settings
 	analyticsDataretentionSettings.SetRegistrar(regInstance)               //Registering analytics data retention settings
+	screenMonitoringSettings.SetRegistrar(regInstance)                     //Registering screen monitoring settings
 	responsemanagementResponse.SetRegistrar(regInstance)                   //Registering responsemanagement responses
 	responsemanagementResponseasset.SetRegistrar(regInstance)              //Registering responsemanagement response asset
 	respmanagementLibrary.SetRegistrar(regInstance)                        //Registering responsemanagement library

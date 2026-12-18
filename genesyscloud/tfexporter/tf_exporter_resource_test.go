@@ -43,6 +43,7 @@ import (
 	idpOkta "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_okta"
 	idpOneLogin "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_onelogin"
 	idpPing "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_ping"
+	idpPurecloud "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_purecloud"
 	idpSalesforce "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/idp_salesforce"
 	integration "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/integration"
 	integrationAction "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/integration_action"
@@ -100,6 +101,7 @@ import (
 	routingUtilization "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_utilization"
 	routingUtilizationLabel "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_utilization_label"
 	routingWrapupcode "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_wrapupcode"
+	screenMonitoringSettings "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/screen_monitoring_settings"
 	"github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/scripts"
 	sttTopic "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/speechandtextanalytics_topic"
 	workbin "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/task_management_workbin"
@@ -126,6 +128,7 @@ import (
 	instagramIdentityResolution "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/conversations_messaging_integrations_instagram_identity_resolution"
 	openIdentityResolution "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/conversations_messaging_integrations_open_identity_resolution"
 	whatsappIdentityResolution "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/conversations_messaging_integrations_whatsapp_identity_resolution"
+	qualityMiner "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/quality_miner"
 	recordingSettings "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/recording_settings"
 	emailRouteIdentityResolution "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_email_route_identity_resolution"
 	queueIdentityResolution "github.com/mypurecloud/terraform-provider-genesyscloud/genesyscloud/routing_queue_identity_resolution"
@@ -183,6 +186,7 @@ func (r *registerTestInstance) registerTestResources() {
 	providerResources[idpOkta.ResourceType] = idpOkta.ResourceIdpOkta()
 	providerResources[idpOneLogin.ResourceType] = idpOneLogin.ResourceIdpOnelogin()
 	providerResources[idpPing.ResourceType] = idpPing.ResourceIdpPing()
+	providerResources[idpPurecloud.ResourceType] = idpPurecloud.ResourceIdpPurecloud()
 	providerResources[idpSalesforce.ResourceType] = idpSalesforce.ResourceIdpSalesforce()
 	providerResources[integration.ResourceType] = integration.ResourceIntegration()
 	providerResources[integrationAction.ResourceType] = integrationAction.ResourceIntegrationAction()
@@ -287,6 +291,8 @@ func (r *registerTestInstance) registerTestResources() {
 	providerResources[queueIdentityResolution.ResourceType] = queueIdentityResolution.ResourceRoutingQueueIdentityResolution()
 	providerResources[analyticsDataretentionSettings.ResourceType] = analyticsDataretentionSettings.ResourceAnalyticsDataretentionSettings()
 	providerResources[authorizationRolesSettings.ResourceType] = authorizationRolesSettings.ResourceAuthorizationRolesSettings()
+	providerResources[qualityMiner.ResourceType] = qualityMiner.ResourceQualityMiner()
+	providerResources[screenMonitoringSettings.ResourceType] = screenMonitoringSettings.ResourceScreenMonitoringSettings()
 
 	providerResources[ResourceType] = ResourceTfExport()
 }
@@ -325,6 +331,7 @@ func (r *registerTestInstance) registerTestExporters() {
 	RegisterExporter(idpOkta.ResourceType, idpOkta.IdpOktaExporter())
 	RegisterExporter(idpOneLogin.ResourceType, idpOneLogin.IdpOneloginExporter())
 	RegisterExporter(idpPing.ResourceType, idpPing.IdpPingExporter())
+	RegisterExporter(idpPurecloud.ResourceType, idpPurecloud.IdpPurecloudExporter())
 	RegisterExporter(idpSalesforce.ResourceType, idpSalesforce.IdpSalesforceExporter())
 	RegisterExporter(integration.ResourceType, integration.IntegrationExporter())
 	RegisterExporter(integrationAction.ResourceType, integrationAction.IntegrationActionExporter())
@@ -423,6 +430,8 @@ func (r *registerTestInstance) registerTestExporters() {
 	RegisterExporter(queueIdentityResolution.ResourceType, queueIdentityResolution.RoutingQueueIdentityResolutionExporter())
 	RegisterExporter(analyticsDataretentionSettings.ResourceType, analyticsDataretentionSettings.AnalyticsDataretentionSettingsExporter())
 	RegisterExporter(authorizationRolesSettings.ResourceType, authorizationRolesSettings.AuthorizationRolesSettingsExporter())
+	RegisterExporter(qualityMiner.ResourceType, qualityMiner.QualityMinerExporter())
+	RegisterExporter(screenMonitoringSettings.ResourceType, screenMonitoringSettings.ScreenMonitoringSettingsExporter())
 
 	resourceExporter.SetRegisterExporter(resourceExporters)
 }
